@@ -4,9 +4,9 @@ from pathlib import Path
 
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
-from fastapi.responses import JSONResponse, PlainTextResponse
+from fastapi.responses import HTMLResponse, JSONResponse, PlainTextResponse
 
-from . import db, items, metrics
+from . import db, items, metrics, page
 
 project = json.loads((Path(__file__).parent.parent / "project.json").read_text())
 
@@ -24,8 +24,12 @@ app.include_router(items.router)
 
 
 @app.get("/")
-def about():
-    return {"name": project["title"], "about": project["about"], "docs": "/docs"}
+def about(request: Request):
+    """A page for a browser, JSON for everything else."""
+    vary = {"vary": "accept"}
+    if "text/html" in request.headers.get("accept", ""):
+        return HTMLResponse(page.draw(project, app.openapi()), headers=vary)
+    return JSONResponse({"name": project["title"], "about": project["about"], "docs": "/docs"}, headers=vary)
 
 
 # The cluster asks this every ten seconds, and only sends visitors while the answer is good.
