@@ -1,0 +1,24 @@
+[project]
+name = "template-api"
+version = "1.0.0"
+requires-python = ">=3.14"
+dependencies = [
+  "fastapi>=0.168.4",
+  "prometheus-client>=0.27.0",
+  "psycopg[binary,pool]>=3.3.11",
+  "uvicorn>=0.58.0",
+]
+
+[dependency-groups]
+dev = ["httpx2>=2.18.2", "pytest>=9.2.0", "ruff>=0.17.8"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 140
+lint.select = ["E", "F", "I", "UP", "B"]
