@@ -9,6 +9,8 @@ RUN uv run --isolated --locked sh -c 'ruff check . && pytest -q -p no:cacheprovi
 
 FROM python:3.14-slim-trixie
 WORKDIR /app
+# What Debian fixed since the base was built.
+RUN apt-get update && apt-get upgrade -y --no-install-recommends && rm -rf /var/lib/apt/lists/*
 ENV PATH=/app/.venv/bin:$PATH PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1
 COPY --from=build /app/.venv .venv
 COPY project.json ./
