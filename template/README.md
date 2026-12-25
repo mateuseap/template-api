@@ -32,7 +32,9 @@ uv run pytest    # the API from outside
 | `app/migrations/` | One SQL file for each change. Each runs once, at the start |
 | `app/main.py` | Routes, health and what happens when something is refused |
 | `app/db.py` | The connections, and the one function that runs SQL |
-| `project.json` | Name and sentence |
+| `app/page.html` | The first page. It lists the routes by itself |
+| `app/brand.css` | Its colours, on top of Halora |
+| `project.json` | Name, sentence and hue. The title, the icon and every colour come from here |
 
 ## Architecture
 
@@ -67,6 +69,7 @@ To go back, revert the commit and push.
 |  |  |
 |--|--|
 | **API** | FastAPI on Python 3.14, documented at `/docs` |
+| **First page** | [Halora](https://designsystem.lab.mateuseap.com) 0.4, from its own address, with a checksum |
 | **Database** | PostgreSQL 16 through psycopg 3, with plain SQL and numbered migrations |
 | **Metrics** | `prometheus-client`, on `/metrics` |
 | **Tests** | pytest, in memory and against a real database |

@@ -37,3 +37,11 @@ def test_it_says_what_it_is_and_what_prometheus_reads(api):
     said = api.get("/metrics").text
     assert 'http_request_duration_seconds_count{method="POST",route="/items",status="201"} 1.0' in said
     assert "/nothing" not in said
+
+
+def test_a_browser_gets_a_page_with_every_route(api):
+    page = api.get("/", headers={"accept": "text/html,*/*"})
+    assert page.headers["content-type"].startswith("text/html")
+    assert f"<title>{project['title']}</title>" in page.text
+    for path in ("/items", "/items/{id}"):
+        assert f"<code>{path}</code>" in page.text
