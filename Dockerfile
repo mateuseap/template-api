@@ -7,7 +7,7 @@ RUN uv sync --locked --no-dev
 COPY . .
 RUN uv run --isolated --locked sh -c 'ruff check . && pytest -q -p no:cacheprovider'
 
-FROM python:3.14-slim-trixie
+FROM python:3.15-slim-trixie
 WORKDIR /app
 # What Debian fixed since the base was built.
 RUN apt-get update && apt-get upgrade -y --no-install-recommends && rm -rf /var/lib/apt/lists/*
